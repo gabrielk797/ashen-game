@@ -82,14 +82,14 @@ func _process_input(delta: float) -> void:
 		right = right.normalized()
 		
 		var wish_dir = (forward * -move_input.y + right * move_input.x).normalized()
-		var current_speed = is_running ? run_speed : walk_speed
+		var current_speed = run_speed if is_running else walk_speed
 		target_velocity = wish_dir * current_speed
 	else:
 		target_velocity = Vector3.ZERO
 
 func _process_movement(delta: float) -> void:
-	var accel = is_on_floor ? acceleration : air_acceleration
-	var decel = is_on_floor ? deceleration : 0.0
+	var accel = acceleration if is_on_floor else air_acceleration
+	var decel = deceleration if is_on_floor else 0.0
 	
 	if target_velocity.length() > 0.0:
 		velocity.x = lerp(velocity.x, target_velocity.x, accel * delta)

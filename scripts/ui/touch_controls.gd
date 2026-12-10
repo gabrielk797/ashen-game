@@ -5,7 +5,7 @@ extends CanvasLayer
 
 class_name TouchControls
 
-@onready var input_manager: InputManager = InputManager
+@onready var input_manager = InputManager
 
 # UI references
 @onready var joystick_bg: Control = get_node("LeftPanel/JoystickBG")
@@ -88,17 +88,23 @@ func _gui_input(event: InputEvent) -> void:
 
 func _is_point_in_joystick(screen_pos: Vector2) -> bool:
 	var rect = joystick_bg.get_rect()
-	var local_pos = screen_pos - get_viewport().get_canvas_transform().affine_inverse().xform(screen_pos)
-	return rect.has_point(joystick_bg.get_local_mouse_position())
+	# Convert screen position to local coordinates
+	var canvas_transform = get_viewport().get_canvas_transform()
+	var local_pos = canvas_transform.affine_inverse() * screen_pos
+	return rect.has_point(local_pos)
 
 func _is_point_in_camera_zone(screen_pos: Vector2) -> bool:
 	var rect = camera_zone.get_rect()
-	return rect.has_point(camera_zone.get_local_mouse_position())
+	var canvas_transform = get_viewport().get_canvas_transform()
+	var local_pos = canvas_transform.affine_inverse() * screen_pos
+	return rect.has_point(local_pos)
 
 func _get_joystick_local_pos(screen_pos: Vector2) -> Vector2:
 	var rect = joystick_bg.get_rect()
+	var canvas_transform = get_viewport().get_canvas_transform()
+	var local_pos = canvas_transform.affine_inverse() * screen_pos
 	var center = rect.position + rect.size * 0.5
-	return screen_pos - center
+	return local_pos - center
 
 func _update_joystick_visual(screen_pos: Vector2) -> void:
 	var local = _get_joystick_local_pos(screen_pos)
