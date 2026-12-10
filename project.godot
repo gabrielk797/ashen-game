@@ -5,7 +5,7 @@
 
 config/name="ASHEN"
 config/icon="res://assets/ui/icon.png"
-config/features=PackStringArray("mobile", "portable")
+config/features=["mobile", "portable"]
 run/main_scene="res://scenes/game_scene.tscn"
 config/display_title="ASHEN"
 
@@ -89,9 +89,9 @@ modules/android/export_version_name="0.1.0"
 modules/android/export_orientation="landscape"
 modules/android/export_min_sdk=24
 modules/android/export_target_sdk=34
-modules/android/export_permissions=PackStringArray("")
-modules/android/export_features=PackStringArray("android.hardware.touchscreen", "android.hardware.screen.landscape")
-modules/android/export_icons=PackStringArray("")
+modules/android/export_permissions=[]
+modules/android/export_features=["android.hardware.touchscreen", "android.hardware.screen.landscape"]
+modules/android/export_icons=[]
 
 [export]
 
@@ -129,7 +129,7 @@ package_name="com.ashen.game"
 orientation="landscape"
 min_sdk=24
 target_sdk=34
-architectures=PackStringArray("arm64-v8a", "armeabi-v7a")
+architectures=["arm64-v8a", "armeabi-v7a"]
 screen_support="normal+large+xlarge"
 permission/access_network_state=false
 permission/internet=false
