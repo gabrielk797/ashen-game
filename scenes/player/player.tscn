@@ -1,0 +1,74 @@
+[gd_scene load_steps=4 format=3 uid://bh7x9k2m4n8q]
+
+[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_player_controller"]
+[ext_resource type="Script" path="res://scripts/player/player_animation.gd" id="2_player_animation"]
+[ext_resource type="Script" path="res://scripts/player/camera_controller.gd" id="3_camera_controller"]
+
+[sub_resource type="CapsuleShape3D" id="CollisionShape"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="PlayerMaterial"]
+albedo_color = Color(0.35, 0.3, 0.28)
+roughness = 0.8
+metallic = 0.1
+
+[sub_resource type="StandardMaterial3D" id="SwordMaterial"]
+albedo_color = Color(0.6, 0.55, 0.5)
+roughness = 0.3
+metallic = 0.9
+
+[sub_resource type="StandardMaterial3D" id="ShieldMaterial"]
+albedo_color = Color(0.4, 0.35, 0.3)
+roughness = 0.5
+metallic = 0.4
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("CollisionShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = CapsuleMesh {
+	radius = 0.4
+	height = 1.8
+}
+material_override = SubResource("PlayerMaterial")
+
+[node name="Sword" type="MeshInstance3D" parent="Player"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.35, 1.2, 0.2)
+mesh = CapsuleMesh {
+	radius = 0.03
+	height = 1.0
+}
+material_override = SubResource("SwordMaterial")
+
+[node name="Shield" type="MeshInstance3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -0.35, 1.1, -0.1)
+mesh = CylinderMesh {
+	radius = 0.3
+	height = 0.05
+}
+material_override = SubResource("ShieldMaterial")
+
+[node name="Pivot" type="Node3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+script = ExtResource("3_camera_controller")
+
+[node name="Camera3D" type="Camera3D" parent="Pivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.0)
+fov = 70.0
+near = 0.1
+far = 100.0
+current = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player"]
+
+[node name="PlayerController" type="Node" parent="Player"]
+script = ExtResource("1_player_controller")
+
+[node name="PlayerAnimation" type="Node" parent="Player"]
+script = ExtResource("2_player_animation")

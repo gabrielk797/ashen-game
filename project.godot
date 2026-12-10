@@ -6,7 +6,7 @@
 config/name="ASHEN"
 config/icon="res://assets/ui/icon.png"
 config/features=PackStringArray("mobile", "portable")
-run/main_scene="res://scenes/test_scene.tscn"
+run/main_scene="res://scenes/game_scene.tscn"
 config/display_title="ASHEN"
 
 [display]

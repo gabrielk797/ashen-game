@@ -1,0 +1,161 @@
+[gd_scene load_steps=3 format=3 uid://bh7x9k2m4n8s]
+
+[ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="1_touch_controls"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Joystick_BG"]
+bg_color = Color(0.1, 0.1, 0.12, 0.5)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.3, 0.25, 0.2, 0.4)
+corner_radius_bottom_left = 80
+corner_radius_bottom_right = 80
+corner_radius_top_left = 80
+corner_radius_top_right = 80
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Joystick_Stick"]
+bg_color = Color(0.35, 0.3, 0.25, 0.7)
+border_width_bottom = 1
+border_width_top = 1
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.5, 0.4, 0.35, 0.5)
+corner_radius_bottom_left = 40
+corner_radius_bottom_right = 40
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Button"]
+bg_color = Color(0.15, 0.12, 0.1, 0.6)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.4, 0.3, 0.25, 0.5)
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Button_Pressed"]
+bg_color = Color(0.3, 0.25, 0.2, 0.8)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.6, 0.5, 0.4, 0.7)
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Camera_Zone"]
+bg_color = Color(0.05, 0.05, 0.05, 0.0)
+border_width_bottom = 0
+border_width_top = 0
+border_width_left = 0
+border_width_right = 0
+
+[node name="TouchControls" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_touch_controls")
+
+[node name="LeftPanel" type="Control" parent="."]
+anchor_right = 0.5
+layout_mode = 2
+anchors_preset = 13
+
+[node name="JoystickBG" type="Panel" parent="LeftPanel"]
+layout_mode = 3
+anchors_preset = 13
+anchor_left = 0.1
+anchor_top = 0.6
+anchor_right = 0.4
+anchor_bottom = 0.9
+offset_left = 20
+offset_top = 20
+offset_right = -20
+offset_bottom = -20
+custom_styles/panel = SubResource("StyleBox_Joystick_BG")
+
+[node name="JoystickStick" type="Panel" parent="LeftPanel"]
+layout_mode = 3
+anchors_preset = 9
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40
+offset_top = -40
+offset_right = 40
+offset_bottom = 40
+custom_styles/panel = SubResource("StyleBox_Joystick_Stick")
+
+[node name="RightPanel" type="Control" parent="."]
+anchor_left = 0.5
+layout_mode = 2
+anchors_preset = 14
+
+[node name="CameraZone" type="Control" parent="RightPanel"]
+layout_mode = 3
+anchors_preset = 15
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.7
+anchor_bottom = 1.0
+
+[node name="ActionButtons" type="HBoxContainer" parent="RightPanel"]
+layout_mode = 3
+anchors_preset = 9
+anchor_left = 0.7
+anchor_top = 0.4
+anchor_right = 1.0
+anchor_bottom = 1.0
+alignment = 2
+distribution = 2
+custom_constants/separation = 15
+
+[node name="DodgeBtn" type="Button" parent="ActionButtons"]
+text = "↻"
+layout_mode = 3
+anchors_preset = 0
+custom_constants/minimum_width = 70
+custom_constants/minimum_height = 70
+custom_styles/normal = SubResource("StyleBox_Button")
+custom_styles/pressed = SubResource("StyleBox_Button_Pressed")
+custom_styles/hover = SubResource("StyleBox_Button_Pressed")
+custom_fonts/font_size = 28
+
+[node name="AttackBtn" type="Button" parent="ActionButtons"]
+text = "⚔"
+layout_mode = 3
+anchors_preset = 0
+custom_constants/minimum_width = 80
+custom_constants/minimum_height = 80
+custom_styles/normal = SubResource("StyleBox_Button")
+custom_styles/pressed = SubResource("StyleBox_Button_Pressed")
+custom_styles/hover = SubResource("StyleBox_Button_Pressed")
+custom_fonts/font_size = 32
+
+[node name="BlockBtn" type="Button" parent="ActionButtons"]
+text = "🛡"
+layout_mode = 3
+anchors_preset = 0
+custom_constants/minimum_width = 70
+custom_constants/minimum_height = 70
+custom_styles/normal = SubResource("StyleBox_Button")
+custom_styles/pressed = SubResource("StyleBox_Button_Pressed")
+custom_styles/hover = SubResource("StyleBox_Button_Pressed")
+custom_fonts/font_size = 28
+
+[node name="InteractBtn" type="Button" parent="ActionButtons"]
+text = "⚡"
+layout_mode = 3
+anchors_preset = 0
+custom_constants/minimum_width = 60
+custom_constants/minimum_height = 60
+custom_styles/normal = SubResource("StyleBox_Button")
+custom_styles/pressed = SubResource("StyleBox_Button_Pressed")
+custom_styles/hover = SubResource("StyleBox_Button_Pressed")
+custom_fonts/font_size = 24

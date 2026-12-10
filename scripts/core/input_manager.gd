@@ -10,6 +10,7 @@ const ACTION_MOVE_FORWARD = "move_forward"
 const ACTION_MOVE_BACKWARD = "move_backward"
 const ACTION_MOVE_LEFT = "move_left"
 const ACTION_MOVE_RIGHT = "move_right"
+const ACTION_RUN = "run"
 const ACTION_DODGE = "dodge"
 const ACTION_ATTACK_LIGHT = "attack_light"
 const ACTION_ATTACK_HEAVY = "attack_heavy"
@@ -41,6 +42,9 @@ func _setup_default_actions() -> void:
 	_add_keyboard_mapping(ACTION_ATTACK_LIGHT, KEY_J)
 	_add_keyboard_mapping(ACTION_ATTACK_HEAVY, KEY_K)
 	_add_keyboard_mapping(ACTION_BLOCK, KEY_L)
+	
+	# Movement modifiers
+	_add_keyboard_mapping(ACTION_RUN, KEY_SHIFT)
 	
 	# Interaction
 	_add_keyboard_mapping(ACTION_INTERACT, KEY_E)

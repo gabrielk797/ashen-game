@@ -1,0 +1,163 @@
+[gd_scene load_steps=3 format=3 uid://bh7x9k2m4n8r]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/touch_controls.tscn" id="2_touch_controls"]
+[ext_resource type="Script" path="res://scripts/core/test_scene_controller.gd" id="3_debug_controller"]
+
+[sub_resource type="StandardMaterial3D" id="Material_floor"]
+albedo_color = Color(0.15, 0.15, 0.18)
+roughness = 0.9
+metallic = 0.0
+
+[sub_resource type="StandardMaterial3D" id="Material_wall"]
+albedo_color = Color(0.25, 0.2, 0.18)
+roughness = 0.85
+metallic = 0.05
+
+[sub_resource type="StandardMaterial3D" id="Material_ruin"]
+albedo_color = Color(0.3, 0.25, 0.22)
+roughness = 0.8
+metallic = 0.1
+
+[node name="GameScene" type="Node3D"]
+scene_inherit_state = 0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = Environment {
+	background_mode = 2
+	background_sky = Sky {
+		sky_type = 2
+		top_color = Color(0.05, 0.04, 0.06)
+		horizon_color = Color(0.1, 0.08, 0.1)
+		ground_color = Color(0.03, 0.02, 0.04)
+		energy_multiplier = 0.4
+	}
+	ambient_light_color = Color(0.1, 0.08, 0.06)
+	ambient_light_energy = 0.2
+	tonemap_mode = 2
+	tonemap_exposure = 1.0
+	tonemap_white = 1.0
+	adjustment_enabled = true
+	adjustment_contrast = 1.15
+	adjustment_saturation = 0.85
+}
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8, 0, -0.2, 0, -1, 0, -0.2, 0, -0.8, 0, 15, 5)
+light_color = Color(1.0, 0.88, 0.75)
+light_energy = 1.8
+light_size = 0.5
+light_specular = 0.6
+light_shadow_enabled = true
+light_shadow_max_distance = 40.0
+light_shadow_normal_bias = 0.15
+light_shadow_bias = 0.008
+light_shadow_blur = 1
+cull_mask = 7
+
+[node name="Floor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+collision_layer = 1
+collision_mask = 7
+
+[node name="FloorMesh" type="MeshInstance3D" parent="Floor"]
+transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, 0)
+mesh = PlaneMesh {
+	size = Vector2(20, 20)
+	subdivide_width = 1
+	subdivide_depth = 1
+	orientation = 1
+}
+material_override = SubResource("Material_floor")
+
+[node name="FloorCollision" type="CollisionShape3D" parent="Floor"]
+shape = BoxShape3D {
+	size = Vector3(20, 0.2, 20)
+}
+
+# Ruins - some walls and pillars for atmosphere
+[node name="Ruins" type="Node3D" parent="."]
+
+[node name="Wall1" type="StaticBody3D" parent="Ruins"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.5, 0)
+collision_layer = 1
+collision_mask = 7
+
+[node name="Wall1Mesh" type="MeshInstance3D" parent="Wall1"]
+transform = Transform3D(1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = BoxMesh {
+	size = Vector3(6, 3, 0.5)
+}
+material_override = SubResource("Material_wall")
+
+[node name="Wall1Collision" type="CollisionShape3D" parent="Wall1"]
+shape = BoxShape3D {
+	size = Vector3(6, 3, 0.5)
+}
+
+[node name="Wall2" type="StaticBody3D" parent="Ruins"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 1.5, 8)
+collision_layer = 1
+collision_mask = 7
+
+[node name="Wall2Mesh" type="MeshInstance3D" parent="Wall2"]
+transform = Transform3D(1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = BoxMesh {
+	size = Vector3(6, 3, 0.5)
+}
+material_override = SubResource("Material_wall")
+
+[node name="Wall2Collision" type="CollisionShape3D" parent="Wall2"]
+shape = BoxShape3D {
+	size = Vector3(6, 3, 0.5)
+}
+
+[node name="Pillar1" type="StaticBody3D" parent="Ruins"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2, -6)
+collision_layer = 1
+collision_mask = 7
+
+[node name="Pillar1Mesh" type="MeshInstance3D" parent="Pillar1"]
+transform = Transform3D(1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = CylinderMesh {
+	radius = 0.6
+	height = 4.0
+}
+material_override = SubResource("Material_ruin")
+
+[node name="Pillar1Collision" type="CollisionShape3D" parent="Pillar1"]
+shape = CylinderShape3D {
+	radius = 0.6
+	height = 4.0
+}
+
+[node name="Pillar2" type="StaticBody3D" parent="Ruins"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2, -6)
+collision_layer = 1
+collision_mask = 7
+
+[node name="Pillar2Mesh" type="MeshInstance3D" parent="Pillar2"]
+transform = Transform3D(1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = CylinderMesh {
+	radius = 0.6
+	height = 4.0
+}
+material_override = SubResource("Material_ruin")
+
+[node name="Pillar2Collision" type="CollisionShape3D" parent="Pillar2"]
+shape = CylinderShape3D {
+	radius = 0.6
+	height = 4.0
+}
+
+# Player instance
+[node name="Player" type="Node3D" parent="."]
+instance = ExtResource("1_player")
+
+# Debug controller
+[node name="DebugController" type="Node" parent="."]
+script = ExtResource("3_debug_controller")
+
+# Touch controls (mobile)
+[node name="TouchControls" type="Node3D" parent="."]
+instance = ExtResource("2_touch_controls")
