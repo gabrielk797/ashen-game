@@ -18,7 +18,7 @@ jobs:
       - name: Setup Godot
         uses: chickensoft-games/setup-godot@v2
         with:
-          version: "4.3"
+          version: "4.3.0"
           include-templates: true
 
       - name: Generate Debug Keystore
