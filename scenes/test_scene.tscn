@@ -1,0 +1,120 @@
+[gd_scene load_steps=5 format=3 uid://bh7x9k2m4n8p]
+
+[ext_resource type="Script" path="res://scripts/core/test_scene_controller.gd" id="1_abc123"]
+
+[sub_resource type="StandardMaterial3D" id="Material_floor"]
+albedo_color = Color(0.15, 0.15, 0.18)
+roughness = 0.9
+metallic = 0.0
+
+[sub_resource type="StandardMaterial3D" id="Material_reference"]
+albedo_color = Color(0.4, 0.6, 0.8)
+roughness = 0.5
+metallic = 0.2
+
+[sub_resource type="StandardMaterial3D" id="Material_light_probe"]
+albedo_color = Color(1.0, 0.9, 0.7)
+roughness = 0.1
+metallic = 0.0
+emission_enabled = true
+emission_energy = 2.0
+emission_color = Color(1.0, 0.85, 0.6)
+
+[node name="TestScene" type="Node3D"]
+scene_inherit_state = 0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = Environment {
+	background_mode = 2
+	background_sky = Sky {
+		sky_type = 2
+		top_color = Color(0.08, 0.08, 0.12)
+		horizon_color = Color(0.12, 0.1, 0.15)
+		ground_color = Color(0.05, 0.05, 0.08)
+		energy_multiplier = 0.5
+	}
+	ambient_light_color = Color(0.15, 0.12, 0.1)
+	ambient_light_energy = 0.3
+	tonemap_mode = 2
+	tonemap_exposure = 1.0
+	tonemap_white = 1.0
+	adjustment_enabled = true
+	adjustment_contrast = 1.1
+	adjustment_saturation = 0.9
+}
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 10, 5)
+light_color = Color(1.0, 0.92, 0.8)
+light_energy = 1.5
+light_size = 0.53
+light_specular = 0.5
+light_shadow_enabled = true
+light_shadow_max_distance = 50.0
+light_shadow_normal_bias = 0.1
+light_shadow_bias = 0.005
+light_shadow_blur = 1
+cull_mask = 7
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.9848077535629272, 0, -0.1736481785774231, 0, 1, 0, 0.1736481785774231, 0, 0.9848077535629272, -2.5, 2.5, 3.5)
+fov = 70.0
+near = 0.1
+far = 100.0
+current = true
+cull_mask = 7
+environment = Environment {
+	background_mode = 2
+	background_sky = Sky {
+		sky_type = 2
+		top_color = Color(0.08, 0.08, 0.12)
+		horizon_color = Color(0.12, 0.1, 0.15)
+		ground_color = Color(0.05, 0.05, 0.08)
+		energy_multiplier = 0.5
+	}
+	ambient_light_color = Color(0.15, 0.12, 0.1)
+	ambient_light_energy = 0.3
+	tonemap_mode = 2
+	tonemap_exposure = 1.0
+	tonemap_white = 1.0
+}
+
+[node name="Floor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+collision_layer = 1
+collision_mask = 7
+
+[node name="FloorMesh" type="MeshInstance3D" parent="Floor"]
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, 0, 0, 0)
+mesh = PlaneMesh {
+	size = Vector2(10, 10)
+	subdivide_width = 1
+	subdivide_depth = 1
+	orientation = 1
+}
+material_override = SubResource("Material_floor")
+
+[node name="FloorCollision" type="CollisionShape3D" parent="Floor"]
+shape = BoxShape3D {
+	size = Vector3(10, 1, 10)
+}
+
+[node name="ReferenceCube" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = BoxMesh {
+	size = Vector3(1, 1, 1)
+}
+material_override = SubResource("Material_reference")
+
+[node name="ReferenceSphere" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 0)
+mesh = SphereMesh {
+	radius = 0.5
+	height = 1.0
+	radial_segments = 16
+	rings = 8
+}
+material_override = SubResource("Material_light_probe")
+
+[node name="TestController" type="Node" parent="."]
+script = ExtResource("1_abc123")

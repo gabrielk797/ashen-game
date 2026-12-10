@@ -1,0 +1,19 @@
+{
+  "name": "ASHEN Godot 4.3 Build Environment",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {},
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+  "postCreateCommand": "bash .devcontainer/setup-godot.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "godot.godot-gdscript-support",
+        "ms-vscode.cmake-tools"
+      ]
+    }
+  },
+  "forwardPorts": [],
+  "remoteUser": "vscode"
+}
