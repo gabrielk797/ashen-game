@@ -228,7 +228,7 @@ func resume_all() -> void:
 static func linear_to_db(linear: float) -> float:
 	if linear <= 0.0:
 		return -80.0
-	return 20.0 * log10(linear)
+	return 20.0 * log(linear, 10.0)
 
 # Helper for dB to linear conversion
 static func db_to_linear(db: float) -> float:
