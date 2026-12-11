@@ -45,7 +45,7 @@ func _create_default_animations() -> void:
 	# IDLE - slight breathing motion
 	var idle_anim = Animation.new()
 	idle_anim.length = 4.0
-	idle_anim.loop_mode = Animation.LOOP_MODE_LINEAR
+	idle_anim.loop_mode = Animation.LOOP_LINEAR
 	
 	var track_idx = idle_anim.add_track(Animation.TYPE_ROTATION_3D)
 	idle_anim.track_set_path(track_idx, "Mesh:rotation")
@@ -57,7 +57,7 @@ func _create_default_animations() -> void:
 	# WALK - leg swing motion
 	var walk_anim = Animation.new()
 	walk_anim.length = 0.8
-	walk_anim.loop_mode = Animation.LOOP_MODE_LINEAR
+	walk_anim.loop_mode = Animation.LOOP_LINEAR
 	
 	track_idx = walk_anim.add_track(Animation.TYPE_ROTATION_3D)
 	walk_anim.track_set_path(track_idx, "Mesh:rotation")
@@ -69,7 +69,7 @@ func _create_default_animations() -> void:
 	# RUN - faster leg swing
 	var run_anim = Animation.new()
 	run_anim.length = 0.5
-	run_anim.loop_mode = Animation.LOOP_MODE_LINEAR
+	run_anim.loop_mode = Animation.LOOP_LINEAR
 	
 	track_idx = run_anim.add_track(Animation.TYPE_ROTATION_3D)
 	run_anim.track_set_path(track_idx, "Mesh:rotation")
@@ -81,7 +81,7 @@ func _create_default_animations() -> void:
 	# JUMP START
 	var jump_start_anim = Animation.new()
 	jump_start_anim.length = 0.2
-	jump_start_anim.loop_mode = Animation.LOOP_MODE_DISABLED
+	jump_start_anim.loop_mode = Animation.LOOP_NONE
 	
 	track_idx = jump_start_anim.add_track(Animation.TYPE_ROTATION_3D)
 	jump_start_anim.track_set_path(track_idx, "Mesh:rotation")
@@ -92,7 +92,7 @@ func _create_default_animations() -> void:
 	# JUMP LOOP
 	var jump_loop_anim = Animation.new()
 	jump_loop_anim.length = 1.0
-	jump_loop_anim.loop_mode = Animation.LOOP_MODE_LINEAR
+	jump_loop_anim.loop_mode = Animation.LOOP_LINEAR
 	
 	track_idx = jump_loop_anim.add_track(Animation.TYPE_ROTATION_3D)
 	jump_loop_anim.track_set_path(track_idx, "Mesh:rotation")
@@ -103,7 +103,7 @@ func _create_default_animations() -> void:
 	# LAND
 	var land_anim = Animation.new()
 	land_anim.length = 0.3
-	land_anim.loop_mode = Animation.LOOP_MODE_DISABLED
+	land_anim.loop_mode = Animation.LOOP_NONE
 	
 	track_idx = land_anim.add_track(Animation.TYPE_ROTATION_3D)
 	land_anim.track_set_path(track_idx, "Mesh:rotation")
@@ -115,7 +115,7 @@ func _create_default_animations() -> void:
 	# ATTACK LIGHT
 	var attack_anim = Animation.new()
 	attack_anim.length = 0.6
-	attack_anim.loop_mode = Animation.LOOP_MODE_DISABLED
+	attack_anim.loop_mode = Animation.LOOP_NONE
 	
 	track_idx = attack_anim.add_track(Animation.TYPE_ROTATION_3D)
 	attack_anim.track_set_path(track_idx, "Sword:rotation")
@@ -127,7 +127,7 @@ func _create_default_animations() -> void:
 	# DODGE
 	var dodge_anim = Animation.new()
 	dodge_anim.length = 0.5
-	dodge_anim.loop_mode = Animation.LOOP_MODE_DISABLED
+	dodge_anim.loop_mode = Animation.LOOP_NONE
 	
 	track_idx = dodge_anim.add_track(Animation.TYPE_ROTATION_3D)
 	dodge_anim.track_set_path(track_idx, "Mesh:rotation")
@@ -139,7 +139,7 @@ func _create_default_animations() -> void:
 	# BLOCK
 	var block_anim = Animation.new()
 	block_anim.length = 0.2
-	block_anim.loop_mode = Animation.LOOP_MODE_LINEAR
+	block_anim.loop_mode = Animation.LOOP_LINEAR
 	
 	track_idx = block_anim.add_track(Animation.TYPE_ROTATION_3D)
 	block_anim.track_set_path(track_idx, "Shield:rotation")

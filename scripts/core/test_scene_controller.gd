@@ -93,5 +93,8 @@ func print_debug_info() -> void:
 	print("=== ASHEN Debug Info ===")
 	print("Camera Position: ", camera.global_position)
 	print("Camera Rotation: ", camera.global_rotation_degrees)
-	print("Light Direction: ", -directional_light.global_transform.basis.get_column(2))
+	# Light direction from basis
+	var basis = directional_light.global_transform.basis
+	var light_dir = Vector3(basis[0][2], basis[1][2], basis[2][2])
+	print("Light Direction: ", -light_dir)
 	print("========================")
