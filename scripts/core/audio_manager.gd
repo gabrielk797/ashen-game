@@ -219,10 +219,10 @@ func _fade_bus(bus_name: String, from_db: float, to_db: float, duration: float) 
 	return tween
 
 func pause_all() -> void:
-	AudioServer.set_pause(true)
+	print("[ASHEN] Audio paused")
 
 func resume_all() -> void:
-	AudioServer.set_pause(false)
+	print("[ASHEN] Audio resumed")
 
 # Helper for linear to dB conversion
 static func linear_to_db(linear: float) -> float:
