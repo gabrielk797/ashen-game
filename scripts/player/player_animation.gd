@@ -32,6 +32,9 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	_update_animation_state()
 
+func _euler_to_quat(euler: Vector3) -> Quaternion:
+	return Quaternion().rotated(Vector3.RIGHT, deg_to_rad(euler.x)).rotated(Vector3.UP, deg_to_rad(euler.y)).rotated(Vector3.FORWARD, deg_to_rad(euler.z))
+
 func _create_default_animations() -> void:
 	# Create basic procedural animations since we don't have imported models yet
 	
@@ -40,12 +43,11 @@ func _create_default_animations() -> void:
 	idle_anim.length = 4.0
 	idle_anim.loop_mode = Animation.LOOP_LINEAR
 	
-	# Mesh rotation track for breathing
 	var track_idx = idle_anim.add_track(Animation.TYPE_ROTATION_3D)
-	idle_anim.track_set_path(track_idx, "Mesh:rotation_degrees")
-	idle_anim.rotation_track_insert_key(track_idx, 0.0, Vector3(0, 0, 0))
-	idle_anim.rotation_track_insert_key(track_idx, 2.0, Vector3(1.0, 0, 0.5))
-	idle_anim.rotation_track_insert_key(track_idx, 4.0, Vector3(0, 0, 0))
+	idle_anim.track_set_path(track_idx, "Mesh:rotation")
+	idle_anim.rotation_track_insert_key(track_idx, 0.0, _euler_to_quat(Vector3(0, 0, 0)))
+	idle_anim.rotation_track_insert_key(track_idx, 2.0, _euler_to_quat(Vector3(1.0, 0, 0.5)))
+	idle_anim.rotation_track_insert_key(track_idx, 4.0, _euler_to_quat(Vector3(0, 0, 0)))
 	animation_player.add_animation(ANIM_IDLE, idle_anim)
 	
 	# WALK - leg swing motion
@@ -54,10 +56,10 @@ func _create_default_animations() -> void:
 	walk_anim.loop_mode = Animation.LOOP_LINEAR
 	
 	track_idx = walk_anim.add_track(Animation.TYPE_ROTATION_3D)
-	walk_anim.track_set_path(track_idx, "Mesh:rotation_degrees")
-	walk_anim.rotation_track_insert_key(track_idx, 0.0, Vector3(-10, 0, 0))
-	walk_anim.rotation_track_insert_key(track_idx, 0.4, Vector3(10, 0, 0))
-	walk_anim.rotation_track_insert_key(track_idx, 0.8, Vector3(-10, 0, 0))
+	walk_anim.track_set_path(track_idx, "Mesh:rotation")
+	walk_anim.rotation_track_insert_key(track_idx, 0.0, _euler_to_quat(Vector3(-10, 0, 0)))
+	walk_anim.rotation_track_insert_key(track_idx, 0.4, _euler_to_quat(Vector3(10, 0, 0)))
+	walk_anim.rotation_track_insert_key(track_idx, 0.8, _euler_to_quat(Vector3(-10, 0, 0)))
 	animation_player.add_animation(ANIM_WALK, walk_anim)
 	
 	# RUN - faster leg swing
@@ -66,10 +68,10 @@ func _create_default_animations() -> void:
 	run_anim.loop_mode = Animation.LOOP_LINEAR
 	
 	track_idx = run_anim.add_track(Animation.TYPE_ROTATION_3D)
-	run_anim.track_set_path(track_idx, "Mesh:rotation_degrees")
-	run_anim.rotation_track_insert_key(track_idx, 0.0, Vector3(-20, 0, 0))
-	run_anim.rotation_track_insert_key(track_idx, 0.25, Vector3(20, 0, 0))
-	run_anim.rotation_track_insert_key(track_idx, 0.5, Vector3(-20, 0, 0))
+	run_anim.track_set_path(track_idx, "Mesh:rotation")
+	run_anim.rotation_track_insert_key(track_idx, 0.0, _euler_to_quat(Vector3(-20, 0, 0)))
+	run_anim.rotation_track_insert_key(track_idx, 0.25, _euler_to_quat(Vector3(20, 0, 0)))
+	run_anim.rotation_track_insert_key(track_idx, 0.5, _euler_to_quat(Vector3(-20, 0, 0)))
 	animation_player.add_animation(ANIM_RUN, run_anim)
 	
 	# JUMP START
@@ -78,9 +80,9 @@ func _create_default_animations() -> void:
 	jump_start_anim.loop_mode = Animation.LOOP_DISABLED
 	
 	track_idx = jump_start_anim.add_track(Animation.TYPE_ROTATION_3D)
-	jump_start_anim.track_set_path(track_idx, "Mesh:rotation_degrees")
-	jump_start_anim.rotation_track_insert_key(track_idx, 0.0, Vector3(0, 0, 0))
-	jump_start_anim.rotation_track_insert_key(track_idx, 0.2, Vector3(-30, 0, 0))
+	jump_start_anim.track_set_path(track_idx, "Mesh:rotation")
+	jump_start_anim.rotation_track_insert_key(track_idx, 0.0, _euler_to_quat(Vector3(0, 0, 0)))
+	jump_start_anim.rotation_track_insert_key(track_idx, 0.2, _euler_to_quat(Vector3(-30, 0, 0)))
 	animation_player.add_animation(ANIM_JUMP_START, jump_start_anim)
 	
 	# JUMP LOOP
@@ -89,9 +91,9 @@ func _create_default_animations() -> void:
 	jump_loop_anim.loop_mode = Animation.LOOP_LINEAR
 	
 	track_idx = jump_loop_anim.add_track(Animation.TYPE_ROTATION_3D)
-	jump_loop_anim.track_set_path(track_idx, "Mesh:rotation_degrees")
-	jump_loop_anim.rotation_track_insert_key(track_idx, 0.0, Vector3(-30, 0, 0))
-	jump_loop_anim.rotation_track_insert_key(track_idx, 1.0, Vector3(-30, 0, 0))
+	jump_loop_anim.track_set_path(track_idx, "Mesh:rotation")
+	jump_loop_anim.rotation_track_insert_key(track_idx, 0.0, _euler_to_quat(Vector3(-30, 0, 0)))
+	jump_loop_anim.rotation_track_insert_key(track_idx, 1.0, _euler_to_quat(Vector3(-30, 0, 0)))
 	animation_player.add_animation(ANIM_JUMP_LOOP, jump_loop_anim)
 	
 	# LAND
@@ -100,10 +102,10 @@ func _create_default_animations() -> void:
 	land_anim.loop_mode = Animation.LOOP_DISABLED
 	
 	track_idx = land_anim.add_track(Animation.TYPE_ROTATION_3D)
-	land_anim.track_set_path(track_idx, "Mesh:rotation_degrees")
-	land_anim.rotation_track_insert_key(track_idx, 0.0, Vector3(-30, 0, 0))
-	land_anim.rotation_track_insert_key(track_idx, 0.15, Vector3(10, 0, 0))
-	land_anim.rotation_track_insert_key(track_idx, 0.3, Vector3(0, 0, 0))
+	land_anim.track_set_path(track_idx, "Mesh:rotation")
+	land_anim.rotation_track_insert_key(track_idx, 0.0, _euler_to_quat(Vector3(-30, 0, 0)))
+	land_anim.rotation_track_insert_key(track_idx, 0.15, _euler_to_quat(Vector3(10, 0, 0)))
+	land_anim.rotation_track_insert_key(track_idx, 0.3, _euler_to_quat(Vector3(0, 0, 0)))
 	animation_player.add_animation(ANIM_LAND, land_anim)
 	
 	# ATTACK LIGHT
@@ -112,10 +114,10 @@ func _create_default_animations() -> void:
 	attack_anim.loop_mode = Animation.LOOP_DISABLED
 	
 	track_idx = attack_anim.add_track(Animation.TYPE_ROTATION_3D)
-	attack_anim.track_set_path(track_idx, "Sword:rotation_degrees")
-	attack_anim.rotation_track_insert_key(track_idx, 0.0, Vector3(0, 0, 0))
-	attack_anim.rotation_track_insert_key(track_idx, 0.15, Vector3(-90, 0, 45))
-	attack_anim.rotation_track_insert_key(track_idx, 0.4, Vector3(0, 0, 0))
+	attack_anim.track_set_path(track_idx, "Sword:rotation")
+	attack_anim.rotation_track_insert_key(track_idx, 0.0, _euler_to_quat(Vector3(0, 0, 0)))
+	attack_anim.rotation_track_insert_key(track_idx, 0.15, _euler_to_quat(Vector3(-90, 0, 45)))
+	attack_anim.rotation_track_insert_key(track_idx, 0.4, _euler_to_quat(Vector3(0, 0, 0)))
 	animation_player.add_animation(ANIM_ATTACK_LIGHT, attack_anim)
 	
 	# DODGE
@@ -124,10 +126,10 @@ func _create_default_animations() -> void:
 	dodge_anim.loop_mode = Animation.LOOP_DISABLED
 	
 	track_idx = dodge_anim.add_track(Animation.TYPE_ROTATION_3D)
-	dodge_anim.track_set_path(track_idx, "Mesh:rotation_degrees")
-	dodge_anim.rotation_track_insert_key(track_idx, 0.0, Vector3(0, 0, 0))
-	dodge_anim.rotation_track_insert_key(track_idx, 0.15, Vector3(0, 0, -30))
-	dodge_anim.rotation_track_insert_key(track_idx, 0.5, Vector3(0, 0, 0))
+	dodge_anim.track_set_path(track_idx, "Mesh:rotation")
+	dodge_anim.rotation_track_insert_key(track_idx, 0.0, _euler_to_quat(Vector3(0, 0, 0)))
+	dodge_anim.rotation_track_insert_key(track_idx, 0.15, _euler_to_quat(Vector3(0, 0, -30)))
+	dodge_anim.rotation_track_insert_key(track_idx, 0.5, _euler_to_quat(Vector3(0, 0, 0)))
 	animation_player.add_animation(ANIM_DODGE, dodge_anim)
 	
 	# BLOCK
@@ -136,9 +138,9 @@ func _create_default_animations() -> void:
 	block_anim.loop_mode = Animation.LOOP_LINEAR
 	
 	track_idx = block_anim.add_track(Animation.TYPE_ROTATION_3D)
-	block_anim.track_set_path(track_idx, "Shield:rotation_degrees")
-	block_anim.rotation_track_insert_key(track_idx, 0.0, Vector3(0, 0, 0))
-	block_anim.rotation_track_insert_key(track_idx, 0.2, Vector3(-10, 0, 0))
+	block_anim.track_set_path(track_idx, "Shield:rotation")
+	block_anim.rotation_track_insert_key(track_idx, 0.0, _euler_to_quat(Vector3(0, 0, 0)))
+	block_anim.rotation_track_insert_key(track_idx, 0.2, _euler_to_quat(Vector3(-10, 0, 0)))
 	animation_player.add_animation(ANIM_BLOCK, block_anim)
 
 func _update_animation_state() -> void:

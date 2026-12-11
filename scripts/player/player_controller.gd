@@ -56,8 +56,8 @@ func _physics_process(delta: float) -> void:
 
 func _process_input(delta: float) -> void:
 	# Get movement input from InputManager (keyboard + virtual joystick)
-	var kb_input := input_manager.get_movement_vector()
-	var touch_input := input_manager.get_virtual_joystick_vector()
+	var kb_input: Vector2 = input_manager.get_movement_vector()
+	var touch_input: Vector2 = input_manager.get_virtual_joystick_vector()
 	
 	# Combine inputs (keyboard takes priority if active, otherwise touch)
 	move_input = kb_input if kb_input.length() > 0.0 else touch_input
