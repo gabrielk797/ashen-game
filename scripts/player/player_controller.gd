@@ -23,8 +23,8 @@ class_name PlayerController
 @onready var camera_pivot: Node3D = get_parent().get_node("Pivot")
 @onready var camera: Camera3D = camera_pivot.get_node("Camera3D")
 
-# Input
-@onready var input_manager = InputManager
+# Input (singleton accessed via scene tree root)
+@onready var input_manager = get_node("/root/InputManager")
 
 # State
 var velocity: Vector3 = Vector3.ZERO

@@ -157,9 +157,9 @@ func _update_animation_state() -> void:
 		else:
 			target_anim = ANIM_JUMP_LOOP
 	elif is_moving:
-			target_anim = ANIM_RUN if is_running else ANIM_WALK
-		else:
-			target_anim = ANIM_IDLE
+		target_anim = ANIM_RUN if is_running else ANIM_WALK
+	else:
+		target_anim = ANIM_IDLE
 	
 	# Handle action animations (priority over movement)
 	if animation_player.current_animation in [ANIM_ATTACK_LIGHT, ANIM_DODGE, ANIM_BLOCK]:

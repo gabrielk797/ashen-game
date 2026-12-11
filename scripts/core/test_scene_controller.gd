@@ -46,9 +46,6 @@ func _process(delta: float) -> void:
 	if time_accumulator >= 5.0:
 		time_accumulator = 0.0
 		print("[ASHEN] Scene running - FPS: ", Performance.get_monitor(Performance.TIME_FPS))
-		print("[ASHEN] Objects: ", RenderingServer.get_render_info(RenderingServer.INFO_OBJECTS_IN_FRAME))
-		print("[ASHEN] Draw calls: ", RenderingServer.get_render_info(RenderingServer.INFO_DRAW_CALLS_IN_FRAME))
-		print("[ASHEN] Vertices: ", RenderingServer.get_render_info(RenderingServer.INFO_VERTICES_IN_FRAME))
 
 func _input(event: InputEvent) -> void:
 	# Allow closing with Escape or back button
@@ -98,5 +95,4 @@ func print_debug_info() -> void:
 	print("Camera Position: ", camera.global_position)
 	print("Camera Rotation: ", camera.global_rotation_degrees)
 	print("Light Direction: ", -directional_light.global_transform.basis.get_column(2))
-	# Debug render info - constants may vary by Godot version
 	print("========================")

@@ -5,7 +5,7 @@ extends CanvasLayer
 
 class_name TouchControls
 
-@onready var input_manager = InputManager
+@onready var input_manager = get_node("/root/InputManager")
 
 # UI references
 @onready var joystick_bg: Control = get_node("LeftPanel/JoystickBG")
