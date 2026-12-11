@@ -21,7 +21,7 @@ var current_state: GameState = GameState.MAIN_MENU
 
 func _ready() -> void:
 	print("[ASHEN] GameManager initialized")
-	_set_process_mode(Node.PROCESS_MODE_ALWAYS)
+	set_process_mode(Node.PROCESS_MODE_ALWAYS)
 
 func _init() -> void:
 	# Called when autoloaded

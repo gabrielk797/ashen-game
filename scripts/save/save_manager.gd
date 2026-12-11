@@ -146,7 +146,16 @@ func list_saves() -> Array[Dictionary]:
 					saves.append(parse_result.value)
 	
 	# Sort by timestamp, newest first
-	saves.sort_custom(lambda a, b: b["timestamp"] - a["timestamp"])
+	var i = 0
+	while i < saves.size():
+		var j = i + 1
+		while j < saves.size():
+			if saves[j]["timestamp"] > saves[i]["timestamp"]:
+				var tmp = saves[i]
+				saves[i] = saves[j]
+				saves[j] = tmp
+			j += 1
+		i += 1
 	return saves
 
 func has_save(slot: int) -> bool:
