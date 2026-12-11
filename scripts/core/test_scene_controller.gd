@@ -15,7 +15,6 @@ var time_accumulator := 0.0
 
 func _ready() -> void:
 	print("[ASHEN] Test Scene loaded successfully")
-	print("[ASHEN] Renderer: ", RenderingServer.get_rendering_method())
 	print("[ASHEN] Godot Version: ", Engine.get_version_info()["string"])
 	
 	# Verify critical nodes exist
