@@ -98,8 +98,5 @@ func print_debug_info() -> void:
 	print("Camera Position: ", camera.global_position)
 	print("Camera Rotation: ", camera.global_rotation_degrees)
 	print("Light Direction: ", -directional_light.global_transform.basis.get_column(2))
-	print("Objects in Frame: ", RenderingServer.get_render_info(RenderingServer.INFO_OBJECTS_IN_FRAME))
-	print("Draw Calls: ", RenderingServer.get_render_info(RenderingServer.INFO_DRAW_CALLS_IN_FRAME))
-	print("Vertices: ", RenderingServer.get_render_info(RenderingServer.INFO_VERTICES_IN_FRAME))
-	print("Video Memory: ", OS.get_static_memory_usage_peak(), " KB")
+	# Debug render info - constants may vary by Godot version
 	print("========================")

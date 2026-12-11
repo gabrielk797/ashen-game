@@ -24,7 +24,7 @@ class_name PlayerController
 @onready var camera: Camera3D = camera_pivot.get_node("Camera3D")
 
 # Input
-@onready var input_manager: InputManager = InputManager
+@onready var input_manager = InputManager
 
 # State
 var velocity: Vector3 = Vector3.ZERO
